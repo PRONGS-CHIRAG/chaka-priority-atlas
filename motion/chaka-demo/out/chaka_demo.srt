@@ -1,0 +1,236 @@
+1
+00:00:01,920 --> 00:00:05,180
+Ethiopia once had 40% forest cover.
+
+2
+00:00:05,200 --> 00:00:07,260
+Today, it's below 20%.
+
+3
+00:00:07,280 --> 00:00:10,460
+More than 85% of its land is degraded.
+
+4
+00:00:10,480 --> 00:00:12,620
+And the highlands that supply water to over
+
+5
+00:00:12,640 --> 00:00:16,200
+250 million people are under pressure.
+
+6
+00:00:16,370 --> 00:00:19,374
+Land degradation costs Ethiopia an estimated
+
+7
+00:00:19,394 --> 00:00:22,030
+$4.3 billion a year.
+
+8
+00:00:22,050 --> 00:00:25,550
+The country has pledged to restore 15 million hectares.
+
+9
+00:00:25,570 --> 00:00:27,710
+But restoration funding is scarce,
+
+10
+00:00:27,730 --> 00:00:29,550
+and the evidence to target it is scattered
+
+11
+00:00:29,570 --> 00:00:31,310
+across satellite layers,
+
+12
+00:00:31,330 --> 00:00:33,530
+field studies and reports.
+
+13
+00:00:33,600 --> 00:00:36,425
+Chaka brings that evidence into one place.
+
+14
+00:00:36,445 --> 00:00:38,220
+It helps NGOs,
+
+15
+00:00:38,240 --> 00:00:39,980
+governments and investors see where
+
+16
+00:00:40,000 --> 00:00:42,680
+restoration could deliver the most.
+
+17
+00:00:42,950 --> 00:00:45,632
+Chaka combines 15 public datasets,
+
+18
+00:00:45,652 --> 00:00:48,690
+from satellite imagery and rainfall to soil,
+
+19
+00:00:48,710 --> 00:00:50,770
+forest change and population.
+
+20
+00:00:50,790 --> 00:00:53,250
+Every candidate area is scored on carbon
+
+21
+00:00:53,270 --> 00:00:56,610
+potential, biodiversity, water and soil,
+
+22
+00:00:56,630 --> 00:00:58,610
+livelihoods and feasibility.
+
+23
+00:00:58,630 --> 00:01:00,450
+The score is reproducible,
+
+24
+00:01:00,470 --> 00:01:01,950
+not guessed.
+
+25
+00:01:02,020 --> 00:01:03,071
+Here's the atlas.
+
+26
+00:01:03,091 --> 00:01:04,960
+32 screening cells,
+
+27
+00:01:04,980 --> 00:01:07,440
+summarized into 11 areas on the map,
+
+28
+00:01:07,460 --> 00:01:09,690
+each ranked by priority.
+
+29
+00:01:09,710 --> 00:01:12,650
+Every organization weighs impact differently.
+
+30
+00:01:12,670 --> 00:01:14,090
+Shift the priorities,
+
+31
+00:01:14,110 --> 00:01:16,090
+say, livelihoods over carbon,
+
+32
+00:01:16,110 --> 00:01:18,870
+and the whole ranking recalculates.
+
+33
+00:01:19,440 --> 00:01:20,540
+Open an area,
+
+34
+00:01:20,560 --> 00:01:22,140
+like Gimbo in Kefa.
+
+35
+00:01:22,160 --> 00:01:23,900
+You get a priority score,
+
+36
+00:01:23,920 --> 00:01:25,100
+an investment brief,
+
+37
+00:01:25,120 --> 00:01:27,430
+and the factors that shaped it.
+
+38
+00:01:27,450 --> 00:01:30,182
+Local research becomes page-cited evidence
+
+39
+00:01:30,202 --> 00:01:32,070
+cards, so teams know what to check on
+
+40
+00:01:32,090 --> 00:01:34,210
+the ground before funding.
+
+41
+00:01:34,280 --> 00:01:36,566
+Ask the Chaka assistant why an area ranks
+
+42
+00:01:36,586 --> 00:01:37,940
+where it does.
+
+43
+00:01:37,960 --> 00:01:40,420
+Answers stay grounded in that site's data and
+
+44
+00:01:40,440 --> 00:01:43,380
+evidence. AI explains the score.
+
+45
+00:01:43,400 --> 00:01:45,360
+It never changes it.
+
+46
+00:01:45,430 --> 00:01:47,199
+And it speaks Amharic,
+
+47
+00:01:47,219 --> 00:01:49,010
+Afaan Oromo, Tigrinya,
+
+48
+00:01:49,030 --> 00:01:50,530
+Somali and Sidama,
+
+49
+00:01:50,550 --> 00:01:52,270
+as well as English.
+
+50
+00:01:52,540 --> 00:01:54,246
+The impact is ecological:
+
+51
+00:01:54,266 --> 00:01:57,160
+carbon, biodiversity and water retention,
+
+52
+00:01:57,180 --> 00:01:59,400
+targeted where they can grow most.
+
+53
+00:01:59,420 --> 00:02:00,440
+It's social:
+
+54
+00:02:00,460 --> 00:02:03,000
+livelihoods are built into every score.
+
+55
+00:02:03,020 --> 00:02:04,360
+And it's financial:
+
+56
+00:02:04,380 --> 00:02:07,080
+restoration can return up to $30 for every
+
+57
+00:02:07,100 --> 00:02:08,440
+$1 invested.
+
+58
+00:02:08,460 --> 00:02:11,780
+Chaka helps each dollar land where it counts.
+
+59
+00:02:12,150 --> 00:02:15,470
+Chaka. Restore where it matters most.
+

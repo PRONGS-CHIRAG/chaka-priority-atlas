@@ -1,0 +1,71 @@
+{
+ "sr": 48000,
+ "dur": 7.44,
+ "words": [
+  {
+   "text": "Here's the atlas. Thirty-two screening",
+   "start": 0.0,
+   "end": 2.32
+  },
+  {
+   "text": "cells,",
+   "start": 2.32,
+   "end": 2.96
+  },
+  {
+   "text": "summarized",
+   "start": 2.96,
+   "end": 3.52
+  },
+  {
+   "text": "into",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "eleven",
+   "start": 3.76,
+   "end": 4.16
+  },
+  {
+   "text": "areas",
+   "start": 4.16,
+   "end": 4.56
+  },
+  {
+   "text": "on",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "the",
+   "start": 4.72,
+   "end": 4.88
+  },
+  {
+   "text": "map,",
+   "start": 4.88,
+   "end": 5.44
+  },
+  {
+   "text": "each",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "ranked",
+   "start": 5.68,
+   "end": 6.0
+  },
+  {
+   "text": "by",
+   "start": 6.0,
+   "end": 6.32
+  },
+  {
+   "text": "priority.",
+   "start": 6.32,
+   "end": 7.04
+  }
+ ]
+}

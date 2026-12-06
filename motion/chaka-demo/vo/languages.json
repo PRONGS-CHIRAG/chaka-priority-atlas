@@ -1,0 +1,51 @@
+{
+ "sr": 48000,
+ "dur": 6.56,
+ "words": [
+  {
+   "text": "And it speaks Amharic, Afaan Oromo,",
+   "start": 0.0,
+   "end": 2.8
+  },
+  {
+   "text": "Tigrinya,",
+   "start": 2.8,
+   "end": 3.6
+  },
+  {
+   "text": "Somali",
+   "start": 3.6,
+   "end": 4.0
+  },
+  {
+   "text": "and",
+   "start": 4.0,
+   "end": 4.24
+  },
+  {
+   "text": "Sidama,",
+   "start": 4.24,
+   "end": 5.12
+  },
+  {
+   "text": "as",
+   "start": 5.12,
+   "end": 5.28
+  },
+  {
+   "text": "well",
+   "start": 5.28,
+   "end": 5.44
+  },
+  {
+   "text": "as",
+   "start": 5.44,
+   "end": 5.6
+  },
+  {
+   "text": "English.",
+   "start": 5.6,
+   "end": 6.16
+  }
+ ]
+}

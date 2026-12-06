@@ -1,0 +1,161 @@
+{
+ "sr": 48000,
+ "dur": 14.0,
+ "words": [
+  {
+   "text": "Ethiopia once had forty percent forest cover.",
+   "start": 0.0,
+   "end": 3.28
+  },
+  {
+   "text": "Today,",
+   "start": 3.28,
+   "end": 3.92
+  },
+  {
+   "text": "it's",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "below",
+   "start": 4.16,
+   "end": 4.48
+  },
+  {
+   "text": "twenty.",
+   "start": 4.48,
+   "end": 5.36
+  },
+  {
+   "text": "More",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "than",
+   "start": 5.6,
+   "end": 5.84
+  },
+  {
+   "text": "eighty-five",
+   "start": 5.84,
+   "end": 6.32
+  },
+  {
+   "text": "percent",
+   "start": 6.32,
+   "end": 6.8
+  },
+  {
+   "text": "of",
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "text": "its",
+   "start": 6.88,
+   "end": 7.12
+  },
+  {
+   "text": "land",
+   "start": 7.12,
+   "end": 7.36
+  },
+  {
+   "text": "is",
+   "start": 7.36,
+   "end": 7.6
+  },
+  {
+   "text": "degraded.",
+   "start": 7.6,
+   "end": 8.56
+  },
+  {
+   "text": "And",
+   "start": 8.56,
+   "end": 8.72
+  },
+  {
+   "text": "the",
+   "start": 8.72,
+   "end": 8.88
+  },
+  {
+   "text": "highlands",
+   "start": 8.88,
+   "end": 9.28
+  },
+  {
+   "text": "that",
+   "start": 9.28,
+   "end": 9.52
+  },
+  {
+   "text": "supply",
+   "start": 9.52,
+   "end": 9.84
+  },
+  {
+   "text": "water",
+   "start": 9.84,
+   "end": 10.24
+  },
+  {
+   "text": "to",
+   "start": 10.24,
+   "end": 10.48
+  },
+  {
+   "text": "over",
+   "start": 10.48,
+   "end": 10.72
+  },
+  {
+   "text": "two",
+   "start": 10.72,
+   "end": 10.96
+  },
+  {
+   "text": "hundred",
+   "start": 10.96,
+   "end": 11.36
+  },
+  {
+   "text": "and",
+   "start": 11.36,
+   "end": 11.52
+  },
+  {
+   "text": "fifty",
+   "start": 11.52,
+   "end": 11.76
+  },
+  {
+   "text": "million",
+   "start": 11.76,
+   "end": 12.08
+  },
+  {
+   "text": "people",
+   "start": 12.08,
+   "end": 12.48
+  },
+  {
+   "text": "are",
+   "start": 12.48,
+   "end": 12.72
+  },
+  {
+   "text": "under",
+   "start": 12.72,
+   "end": 12.96
+  },
+  {
+   "text": "pressure.",
+   "start": 12.96,
+   "end": 13.6
+  }
+ ]
+}

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chaka — product demo</title>
+<style>
+@font-face { font-family: "Geist"; src: url("brand/Geist-VF.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --ink: #1c3128; --muted: #53645b; --paper: #fffdf8; --soft: #f3f6ee; --accent: #1f6f68; --gold: #c58a2b;
+  --line: rgba(41,66,54,.13); --line2: rgba(31,111,104,.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111; overflow: hidden; }
+body { font-family: "Geist", ui-sans-serif, system-ui, "Kefa", "Noto Sans Ethiopic", sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); color: var(--ink); }
+.layer { position: absolute; inset: 0; z-index: 1; }
+.abs { position: absolute; }
+#bg { z-index: 0;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(197,138,43,.07), transparent 38%),
+    radial-gradient(circle at 88% 92%, rgba(31,111,104,.06), transparent 40%),
+    linear-gradient(135deg, rgba(255,253,248,.96), rgba(241,246,238,.92));
+}
+#grid { z-index: 0; inset: -88px;
+  background-image: linear-gradient(rgba(31,111,104,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(31,111,104,.04) 1px, transparent 1px);
+  background-size: 44px 44px; }
+.eyebrow { color: var(--accent); font-size: 17px; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; }
+.mask { overflow: hidden; display: inline-block; vertical-align: top; padding-bottom: .08em; }
+.mask > span { display: inline-block; will-change: transform; }
+
+/* stats */
+.stat { position: absolute; left: 150px; width: 820px; }
+.stat .num { font-size: 132px; font-weight: 700; letter-spacing: -0.045em; line-height: .95; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.stat .num em { font-style: normal; color: var(--accent); }
+.stat .lbl { font-size: 28px; font-weight: 520; color: var(--muted); margin-top: 10px; letter-spacing: -0.01em; }
+.stat .src { font-size: 15px; color: var(--muted); opacity: .72; margin-top: 8px; letter-spacing: .01em; }
+.stat .src b { font-weight: 600; }
+
+/* chips */
+.chip { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.86); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(28,49,40,.08); font-size: 19px; font-weight: 560; color: var(--ink); white-space: nowrap; }
+.chip i { width: 10px; height: 10px; border-radius: 99px; background: var(--accent); flex: none; }
+.chip.doc i { background: var(--gold); border-radius: 3px; }
+
+/* how */
+.ds { position: absolute; width: 214px; height: 54px; border-radius: 14px; background: rgba(255,255,255,.84); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 6px 16px rgba(28,49,40,.05); display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 16.5px; font-weight: 580; color: var(--ink); white-space: nowrap; }
+.ds i { width: 9px; height: 9px; border-radius: 99px; background: rgba(31,111,104,.45); flex: none; }
+.card { position: absolute; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,253,248,.92); box-shadow: 0 18px 50px rgba(28,49,40,.12); }
+.wrow { position: absolute; left: 34px; right: 34px; height: 86px; }
+.wrow .nm { font-size: 25px; font-weight: 640; letter-spacing: -0.01em; }
+.wrow .pc { position: absolute; right: 0; top: 0; font-size: 22px; font-weight: 650; color: var(--accent); background: rgba(31,111,104,.1); border-radius: 99px; padding: 3px 13px; font-variant-numeric: tabular-nums; }
+.wrow .tr { position: absolute; left: 0; right: 0; top: 46px; height: 12px; border-radius: 99px; background: #e7eee5; border: 1px solid rgba(31,111,104,.14); overflow: hidden; }
+.wrow .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #99b89f, #1f6f68); }
+.tile { display: grid; place-items: center; border-radius: 14px; font-weight: 650; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgba(255,255,255,.38), 0 8px 18px rgba(28,49,40,.13); }
+
+/* browser */
+#browser { position: absolute; left: 160px; top: 24px; width: 1600px; height: 940px; border-radius: 16px; overflow: hidden; z-index: 5;
+  background: #fbf9f4; box-shadow: 0 40px 90px rgba(28,49,40,.22), 0 0 0 1px rgba(28,49,40,.12); transform-origin: 50% 60%; }
+#bar { position: absolute; left: 0; top: 0; right: 0; height: 40px; background: #f1efe9; border-bottom: 1px solid rgba(28,49,40,.1); z-index: 3; }
+#bar .dots { position: absolute; left: 18px; top: 14px; display: flex; gap: 8px; }
+#bar .dots i { width: 12px; height: 12px; border-radius: 99px; background: #d9d5cc; display: block; }
+#bar .url { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 560px; height: 24px; border-radius: 8px; background: #fff; border: 1px solid rgba(28,49,40,.08);
+  font-size: 13.5px; color: #6b766f; display: flex; align-items: center; justify-content: center; gap: 8px; }
+#vp { position: absolute; left: 0; top: 40px; width: 1600px; height: 900px; overflow: hidden; background: #f6f4ee; }
+.page { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+.page img { position: absolute; left: 0; top: 0; width: 1920px; display: block; }
+.hl { position: absolute; border-radius: 14px; border: 3px solid var(--gold); box-shadow: 0 0 0 6px rgba(197,138,43,.16); pointer-events: none; z-index: 20; }
+.hl b { position: absolute; left: 0; top: -40px; white-space: nowrap; background: var(--ink); color: #fff; font-size: 22px; font-weight: 600; padding: 8px 16px; border-radius: 99px; }
+#cursor { position: absolute; left: 0; top: 0; z-index: 30; width: 30px; height: 30px; transform-origin: 3px 3px; }
+#ripple { position: absolute; z-index: 29; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 99px; border: 3px solid var(--accent); }
+
+/* ranking overlay (rebuilt in code, matched to the real panel) */
+#rankov { position: absolute; left: 1380px; top: 262px; width: 470px; height: 572px; overflow: hidden; z-index: 15; background: #fefcf7; }
+.rc { position: absolute; left: 10px; width: 449px; height: 70px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.92); box-shadow: 0 1px 0 rgba(255,255,255,.85) inset; }
+.rc.sel { border-color: rgba(31,111,104,.45); background: linear-gradient(135deg, rgba(238,247,242,.95), rgba(255,255,255,.82)); }
+.rc .sc { position: absolute; left: 10px; top: 11px; width: 48px; height: 48px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.38), 0 8px 18px rgba(28,49,40,.13); }
+.rc .n1 { position: absolute; left: 82px; top: 15px; font-size: 14px; font-weight: 600; color: #22362c; white-space: nowrap; }
+.rc .n2 { position: absolute; left: 82px; top: 36px; font-size: 12px; font-weight: 500; color: #677a70; white-space: nowrap; }
+.rc svg { position: absolute; right: 18px; top: 26px; }
+/* slider overlay */
+.sov { position: absolute; z-index: 15; }
+.sov .patch { position: absolute; background: #fffffe; }
+.sov .trk { position: absolute; height: 8px; border-radius: 99px; border: 1px solid rgba(31,111,104,.18); background: linear-gradient(90deg, #e7eee5, #99b89f, #1f6f68); }
+.sov .th { position: absolute; width: 22px; height: 22px; border-radius: 99px; background: #1f6f68; border: 3px solid #fff; box-shadow: 0 5px 14px rgba(31,111,104,.26); }
+.sov .pill { position: absolute; height: 26px; border-radius: 99px; background: #e8f0ef; color: #1f6f68; font-size: 14px; font-weight: 600; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+#typeov { position: absolute; z-index: 15; background: #ffffff; font-size: 14px; line-height: 24px; color: #1c3128; padding: 8px 12px; white-space: pre-wrap; }
+
+/* statements */
+.state { position: absolute; z-index: 25; padding: 34px 40px; border-radius: 22px; background: rgba(255,253,248,.97); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(28,49,40,.22); }
+.state .l1 { font-size: 46px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+.state .l1 em { font-style: normal; color: var(--accent); }
+.state .l3 { font-size: 18px; color: var(--muted); margin-top: 14px; }
+
+/* benefits */
+.ben { position: absolute; top: 250px; width: 500px; height: 490px; padding: 44px 40px; }
+.ben .ic { width: 76px; height: 76px; border-radius: 22px; background: rgba(31,111,104,.1); display: grid; place-items: center; }
+.ben .t { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; margin-top: 30px; }
+.ben .b { font-size: 24px; line-height: 1.42; color: var(--muted); margin-top: 16px; font-weight: 480; }
+.ben .big { font-size: 64px; font-weight: 720; letter-spacing: -0.04em; margin-top: 18px; color: var(--ink); white-space: nowrap; }
+.ben .big em { font-style: normal; color: var(--accent); }
+.ben .src { position: absolute; left: 40px; right: 30px; bottom: 34px; font-size: 14.5px; color: var(--muted); opacity: .78; line-height: 1.45; }
+
+/* captions */
+#caps { position: absolute; left: 0; right: 0; top: 982px; height: 70px; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
+#capbox { display: inline-flex; align-items: center; height: 62px; padding: 0 30px; border-radius: 16px; background: rgba(28,49,40,.86); color: #fff;
+  font-size: 32px; font-weight: 560; letter-spacing: -0.005em; white-space: nowrap; box-shadow: 0 10px 30px rgba(28,49,40,.18); }
+#capbox span { display: inline-block; margin-right: .26em; }
+#capbox span:last-child { margin-right: 0; }
+
+/* preview HUD */
+#hud { position: fixed; left: 12px; bottom: 12px; color: #ddd; font: 12px ui-monospace, monospace; z-index: 99; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="layer"></div>
+  <div id="grid" class="layer abs"></div>
+
+  <!-- A: problem + market: Ethiopia + stats -->
+  <div id="geo" class="layer">
+    <div id="mapwrap" class="abs" style="left:0;top:0;width:800px;height:620px;transform-origin:0 0">
+      <canvas id="dots" width="800" height="620" class="abs" style="left:0;top:0"></canvas>
+      <svg id="mapsvg" class="abs" width="800" height="620" viewBox="0 0 1000 775" style="left:0;top:0;overflow:visible">
+        <defs><clipPath id="ethclip"><path id="clipPath"/></clipPath></defs>
+        <path id="ethfill" fill="#c58a2b" opacity="0"/>
+        <g id="rivers" fill="none" stroke="#1f6f68" stroke-width="3.2" stroke-linecap="round"></g>
+        <path id="ethline" fill="none" stroke="#1c3128" stroke-width="2.4" stroke-linejoin="round"/>
+        <g id="pin" opacity="0"><circle id="pinring" r="18" fill="none" stroke="#c58a2b" stroke-width="4"/><circle r="15" fill="#c58a2b" stroke="#fff" stroke-width="5"/><g id="pinlbl"><rect x="30" y="-27" width="250" height="54" rx="27" fill="#1c3128"/><text x="52" y="8" fill="#fff" font-size="25" font-weight="600" font-family="Geist">Gimbo, Kefa · 62</text></g></g>
+      </svg>
+    </div>
+    <div id="st1" class="stat" style="top:225px"><div class="num"><span class="mask"><span id="st1a">40%</span></span></div><div class="lbl" id="st1l">Ethiopia's forest cover, historically</div><div class="src">Source: <b>Menschen für Menschen</b>, AI for Good challenge brief</div></div>
+    <div id="st2" class="stat" style="top:470px"><div class="num"><span class="mask"><span>85%</span></span></div><div class="lbl">of the land is degraded to some degree</div><div class="src">Source: <b>Gebreselassie, Kirui &amp; Mirzabaev</b>, 2016</div></div>
+    <div id="st3" class="stat" style="top:715px"><div class="num"><span class="mask"><span>250M+</span></span></div><div class="lbl">people get water from Ethiopia's highlands</div><div class="src">Source: <b>Menschen für Menschen</b>, AI for Good challenge brief</div></div>
+    <div id="mk1" class="stat" style="top:250px"><div class="num"><span class="mask"><span id="mk1n">$4.3B</span></span><span style="font-size:44px;font-weight:600;color:var(--muted);letter-spacing:-.02em"> / year</span></div><div class="lbl">lost to land degradation in Ethiopia</div><div class="src">Source: <b>Gebreselassie, Kirui &amp; Mirzabaev</b>, 2016</div></div>
+    <div id="illus" class="abs" style="left:1010px;top:800px;width:800px;text-align:center;font-size:15px;color:var(--muted);letter-spacing:.02em">Illustration · forest, degradation and water flows are schematic</div>
+    <div id="mk2" class="stat" style="top:540px"><div class="num"><span class="mask"><span id="mk2n">15M</span></span><span style="font-size:44px;font-weight:600;color:var(--muted);letter-spacing:-.02em"> hectares</span></div><div class="lbl">pledged by Ethiopia for restoration</div><div class="src">Source: <b>World Resources Institute</b>, 2014</div></div>
+  </div>
+
+  <div id="chips" class="layer"></div>
+
+  <!-- C: logo -->
+  <div id="logo" class="layer">
+    <div id="lockclip" class="abs" style="left:568px;top:300px;width:784px;height:238px;overflow:hidden"><img id="lockimg" src="brand/chaka-lockup-alpha.png" style="position:absolute;left:0;top:0;width:784px;height:238px"></div>
+    <div id="tagline" class="abs" style="left:0;right:0;top:590px;text-align:center;font-size:40px;font-weight:560;color:var(--muted);letter-spacing:-0.015em"></div>
+    <div id="aud" class="abs" style="left:0;right:0;top:690px;display:flex;justify-content:center;gap:18px"></div>
+  </div>
+
+  <!-- D: how -->
+  <div id="how" class="layer">
+    <div id="howeb" class="abs eyebrow" style="left:150px;top:118px">How Chaka scores an area</div>
+    <div id="dscount" class="abs" style="left:150px;top:150px;font-size:44px;font-weight:700;letter-spacing:-.03em"></div>
+    <div id="dsgrid"></div>
+    <svg id="links" class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"></svg>
+    <div id="scard" class="card" style="left:1040px;top:150px;width:730px;height:720px">
+      <div class="eyebrow" style="position:absolute;left:34px;top:30px">Priority score</div>
+      <div style="position:absolute;left:34px;top:58px;font-size:20px;color:var(--muted)">Default weights · adjustable in the app</div>
+      <div id="stile" class="tile abs" style="right:30px;top:24px;width:86px;height:86px;font-size:38px"></div>
+      <div id="wrows"></div>
+      <div id="repro" class="abs" style="left:34px;bottom:30px;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:var(--accent)"></div>
+    </div>
+  </div>
+
+  <!-- E–J: browser -->
+  <div id="browser">
+    <div id="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg width="11" height="13" viewBox="0 0 11 13"><rect x="1" y="5.5" width="9" height="7" rx="1.6" fill="#8a948d"/><path d="M3 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#8a948d" stroke-width="1.4" fill="none"/></svg><span id="urltext">chaka · restoration atlas</span></div></div>
+    <div id="vp">
+      <div id="pgDash" class="page" style="height:1080px"></div>
+      <div id="pgDetail" class="page" style="height:2545px"></div>
+      <div id="ripple"></div>
+      <svg id="cursor" viewBox="0 0 30 30"><path d="M4 3 L4 24 L9.5 18.8 L13.2 27 L17 25.3 L13.4 17.4 L21 17.4 Z" fill="#1c3128" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div id="aiState" class="state" style="left:300px;top:330px;width:760px">
+    <div class="l1">AI <em>explains</em> the score.<br>It never changes it.</div>
+    <div class="l3">The score comes from a reproducible formula over source-derived layers. The assistant only explains it, with the site's data and evidence.</div>
+  </div>
+
+  <!-- K: benefits -->
+  <div id="bens" class="layer"></div>
+
+  <!-- L: end -->
+  <div id="end" class="layer">
+    <div id="endlock" class="abs" style="left:608px;top:330px;width:704px;height:214px"><img src="brand/chaka-lockup-alpha.png" style="width:704px;height:214px"></div>
+    <div id="endtag" class="abs" style="left:0;right:0;top:600px;text-align:center;font-size:46px;font-weight:620;letter-spacing:-0.025em;color:var(--ink)"></div>
+    <div id="endfoot" class="abs" style="left:0;right:0;top:960px;text-align:center;font-size:17px;color:var(--muted)">Prototype · pre-feasibility screening · field validation required before funding<br><span style="opacity:.75">Built for the Menschen für Menschen challenge · AI for Good Hackathon 2026</span></div>
+  </div>
+
+  <div id="caps"><div id="capbox"></div></div>
+</div>
+<div id="hud"></div>
+
+<script>
+// ---------- math ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const io = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const out = x => (x = clamp(x), 1 - Math.pow(1 - x, 3));
+const o5 = x => (x = clamp(x), 1 - Math.pow(1 - x, 5));
+const inE = x => (x = clamp(x), x * x * x);
+const expo = x => (x = clamp(x), x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const pr = (t, a, d) => clamp((t - a) / d);
+function spring(t, t0, k = 170, d = 26) {           // closed-form step response 0 -> 1
+  if (t <= t0) return 0;
+  const w0 = Math.sqrt(k), z = d / (2 * w0), x = t - t0;
+  if (z < 1) { const wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * x) * (Math.cos(wd * x) + z * w0 / wd * Math.sin(wd * x)); }
+  return 1 - Math.exp(-w0 * x) * (1 + w0 * x);
+}
+const SNAP = [320, 30], SOFT = [170, 26], HEAVY = [120, 24];
+const sp = (t, t0, s = SOFT) => spring(t, t0, s[0], s[1]);
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const $ = id => document.getElementById(id);
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+// fade window: 0 before a, ramps in over fi, holds, ramps out over fo ending at b
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(o5(pr(t, a, fi)), 1 - io(pr(t, b - fo, fo)));
+function hexMix(a, b, p) { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(lerp(v, pb[i], p))).join(',')})`; }
+// app's priority colour ramp (lib/priority-color.ts), range 0..100
+const STOPS = ["#2f855a", "#66a861", "#c6b44b", "#d9822b", "#b83232"];
+function prioColor(s) { const p = (1 - clamp(s / 100)) * 4, i = Math.floor(p), j = Math.min(4, i + 1); return hexMix(STOPS[i], STOPS[j], p - i); }
+
+// ---------- cues ----------
+let C, SEC = {};
+const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+function W(id, phrase, which = 's') {   // time of a spoken phrase inside a section
+  const s = SEC[id], toks = phrase.split(/\s+/).map(norm);
+  const ws = C.words.filter(w => w.s >= s.start - .01 && w.s <= s.end + .01);
+  for (let i = 0; i + toks.length <= ws.length; i++) {
+    if (toks.every((t, k) => norm(ws[i + k].w) === t)) return which === 's' ? ws[i].s : ws[i + toks.length - 1].e;
+  }
+  console.warn('phrase not found', id, phrase); return s.start;
+}
+
+// ---------- assets ----------
+const SHOTS = ['s_dash', 's_dash_gimbo', 's_weights', 's_weights_changed', 's_dash_reranked', 's_chat_open_gimbo', 's_chat_typed_gimbo', 's_chat_answer_gimbo', 's_lang_menu', 's_dash_amharic'];
+const IMG = {};
+let ETH, dotsData = [], ethPath2D;
+
+async function load() {
+  C = await (await fetch('cues.json')).json();
+  C.sections.forEach(s => SEC[s.id] = s);
+  ETH = await (await fetch('brand/ethiopia_path.json')).json();
+  // page images
+  for (const n of SHOTS) { const im = new Image(); im.src = `brand/screenshots/${n}.png`; im.style.opacity = 0; $('pgDash').appendChild(im); IMG[n] = im; }
+  const det = new Image(); det.src = 'brand/screenshots/s_detail_factor_full.png'; $('pgDetail').appendChild(det); IMG.detail = det;
+  await Promise.all([...Object.values(IMG), ...document.images].map(im => im.decode().catch(() => {})));
+  await document.fonts.load('600 20px Geist'); await document.fonts.ready;
+  build();
+}
+
+// ---------- build static DOM ----------
+const CHIPS = [
+  ['Sentinel-2 imagery', 250, 190], ['Landsat', 1500, 170], ['ESA WorldCover', 980, 120], ['CHIRPS rainfall', 1640, 380],
+  ['SoilGrids', 300, 430], ['SRTM terrain', 1300, 300], ['Forest change · GFW', 620, 250], ['WorldPop', 1700, 620],
+  ['Settlements · GHSL', 180, 650], ['OpenStreetMap', 1380, 800], ['Protected areas · WDPA', 520, 820], ['Restoration Atlas', 1520, 520],
+  ['Species atlas · CIFOR-ICRAF', 860, 860], ['Admin boundaries · HDX', 560, 560], ['Alemayehu Haile.pdf', 1150, 640, 1], ['42 local research PDFs', 200, 880, 1], ['WaPOR water productivity', 1690, 860]
+];
+const DS = ['Sentinel-2', 'Landsat', 'Sentinel-1 SAR', 'ESA WorldCover', 'GFW forest change', 'CHIRPS rainfall', 'SRTM terrain', 'SoilGrids', 'WDPA protected', 'WorldPop', 'GHSL settlements', 'OpenStreetMap', 'HDX boundaries', 'Restoration Atlas', 'CIFOR-ICRAF species'];
+// which dataset chips light up on which spoken word (how section)
+const DSHL = { 'satellite': [0, 1, 3], 'rainfall': [5], 'soil,': [7, 6], 'forest': [4], 'population.': [9, 10] };
+const WROWS = [['Carbon potential', 42.5, 'carbon'], ['Biodiversity', 22.5, 'biodiversity,'], ['Water and soil', 15, 'water'], ['Livelihoods', 15, 'livelihoods'], ['Feasibility', 5, 'feasibility.']];
+const OLD = [['Anfilo, Kelem Wellega', 'ORO-003 · Oromia', 64], ['Gimbo, Kefa', "SWE-007 · Southwest Ethiopia Peoples' Region", 62], ['Shay Bench, Bench Sheko', "SWE-005 · Southwest Ethiopia Peoples' Region", 57], ['Salamago, South Omo', 'SET-004 · South Ethiopia', 56], ['Boloso Sore, Wolayita', 'SET-008 · South Ethiopia', 54], ['Gori Gesha, West Omo', "SWE-003 · Southwest Ethiopia Peoples' Region", 48], ['Minjar Shenkora, North Shewa (AM)', 'AMH-001 · Amhara', 47]];
+const NEW = [['Shay Bench, Bench Sheko', 83], ['Dodola, West Arsi', 80, 'ORO-002 · Oromia'], ['Agulae, Eastern', 79, 'TIG-002 · Tigray'], ['Boloso Sore, Wolayita', 78], ['Gimbo, Kefa', 73], ['Minjar Shenkora, North Shewa (AM)', 67], ['Bena Tsemay, South Omo', 60, 'SET-003 · South Ethiopia']];
+let RROWS = [];
+const LUCIDE = {
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+  coins: '<path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>'
+};
+const icon = (n, s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#1f6f68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LUCIDE[n]}</svg>`;
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f6f68" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+const words = (el, txt) => { el.innerHTML = txt.split(' ').map(w => `<span class="mask"><span>${w}</span></span>`).join(' '); return [...el.querySelectorAll('.mask > span')]; };
+let TAGW, ENDW;
+const RIVERS = [  // hand-drawn flow lines from the highlands outward (illustrative, path coords)
+  'M430 330 C 360 300, 250 250, 120 215 S -40 190, -90 200', 'M420 420 C 330 440, 200 470, 60 500 S -60 520, -110 530',
+  'M440 470 C 400 560, 330 650, 300 760 S 280 840, 270 880', 'M520 450 C 600 540, 700 640, 820 760 S 900 840, 930 880',
+  'M560 400 C 680 430, 820 480, 960 560 S 1060 620, 1100 640', 'M470 300 C 460 220, 430 140, 380 40 S 340 -30, 330 -60'];
+
+function build() {
+  ['ethline', 'ethfill', 'clipPath'].forEach(id => $(id).setAttribute('d', ETH.d));
+  ethPath2D = new Path2D(ETH.d);
+  const cv = document.createElement('canvas').getContext('2d'), R = mulberry32(7);
+  const cx = 470, cy = 380;
+  for (let y = 8; y < 775; y += 15) for (let x = 8 + ((y / 15) % 2) * 7.5; x < 1000; x += 15)
+    if (cv.isPointInPath(ethPath2D, x, y)) dotsData.push({ x, y, r1: R(), r2: R(), r3: R(), r4: R(), d: Math.hypot(x - cx, y - cy) / 520 });
+  $('rivers').innerHTML = RIVERS.map(d => `<path d="${d}" pathLength="1"/>`).join('');
+  $('pin').setAttribute('transform', 'translate(218 508)');
+  // chips
+  $('chips').innerHTML = CHIPS.map(c => `<div class="chip${c[3] ? ' doc' : ''}"><i></i>${c[0]}</div>`).join('');
+  // tagline / audience
+  TAGW = words($('tagline'), 'Restoration decision support for Ethiopia');
+  $('aud').innerHTML = ['NGOs', 'Governments', 'Investors'].map(a => `<div class="chip" style="position:relative;font-size:24px;padding:14px 26px 14px 20px"><i></i>${a}</div>`).join('');
+  // how
+  $('dsgrid').innerHTML = DS.map((d, i) => `<div class="ds" style="left:${150 + (i % 3) * 228}px;top:${240 + Math.floor(i / 3) * 70}px"><i></i>${d}</div>`).join('');
+  $('wrows').innerHTML = WROWS.map((r, i) => `<div class="wrow" style="top:${140 + i * 100}px"><div class="nm">${r[0]}</div><div class="pc">${r[1]}%</div><div class="tr"><div class="fl"></div></div></div>`).join('');
+  $('links').innerHTML = [0, 1, 2, 3, 4].map(i => `<path d="M 836 ${267 + i * 70} C 940 ${267 + i * 70}, 950 ${340 + i * 100}, 1040 ${340 + i * 100}" fill="none" stroke="#1f6f68" stroke-opacity=".35" stroke-width="2" pathLength="1"/>`).join('');
+  $('repro').innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f68" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reproducible: same inputs, same score';
+  // ranking overlay rows (union of old + new top 7)
+  const ov = document.createElement('div'); ov.id = 'rankov'; $('pgDash').appendChild(ov);
+  const names = [...new Set([...OLD.map(o => o[0]), ...NEW.map(n => n[0])])];
+  RROWS = names.map(nm => {
+    const o = OLD.findIndex(x => x[0] === nm), n = NEW.findIndex(x => x[0] === nm);
+    const sub = o >= 0 ? OLD[o][1] : NEW[n][2];
+    const el = document.createElement('div'); el.className = 'rc' + (nm === 'Gimbo, Kefa' ? ' sel' : '');
+    el.innerHTML = `<div class="sc"></div><div class="n1">${nm}</div><div class="n2"></div>${ARROW}`; ov.appendChild(el);
+    return { nm, sub, o, n, os: o >= 0 ? OLD[o][2] : null, ns: n >= 0 ? NEW[n][1] : null, el, sc: el.querySelector('.sc'), n2: el.querySelector('.n2') };
+  });
+  // slider overlays (carbon row 0, livelihood row 3) — page coords from Playwright boxes
+  SLD = [{ y: 463, pill: 391, v0: 42.5, v1: 0 }, { y: 868, pill: 797, v0: 15, v1: 100 }].map(s => {
+    const el = document.createElement('div'); el.className = 'sov'; el.style.left = '0px'; el.style.top = '0px';
+    el.innerHTML = `<div class="patch" style="left:1396px;top:${s.y - 15}px;width:440px;height:30px"></div><div class="trk" style="left:1404px;top:${s.y - 4}px;width:421px"></div><div class="th"></div>
+      <div class="patch" style="left:1778px;top:${s.pill - 15}px;width:52px;height:30px"></div><div class="pill" style="top:${s.pill - 13}px"></div>`;
+    $('pgDash').appendChild(el); return { ...s, el, th: el.querySelector('.th'), pill: el.querySelector('.pill'), pillY: s.pill };
+  });
+  const ty = document.createElement('div'); ty.id = 'typeov'; css(ty, { left: '1492px', top: '616px', width: '394px', height: '94px' }); $('pgDash').appendChild(ty);
+  // benefits
+  const B = [
+    ['leaf', 'Ecological', '<div class="b">Carbon potential, biodiversity and water retention, targeted where they can grow most.</div>', 'Scored on 5 dimensions from source-derived layers'],
+    ['users', 'Social', '<div class="b">Livelihoods are built into every score, with local research and an interface in English plus five Ethiopian languages.</div>', 'Livelihood weight 15% by default; adjustable'],
+    ['coins', 'Financial', '<div class="big">$1 → <em>up to $30</em></div><div class="b" style="margin-top:8px">in economic benefits from restoration. In Ethiopia, $1 of rehabilitation returns about $4.40.</div>', 'UNEP &amp; FAO, 2021 · Gebreselassie, Kirui &amp; Mirzabaev, 2016']];
+  $('bens').innerHTML = B.map((b, i) => `<div class="card ben" style="left:${170 + i * 540}px"><div class="ic">${icon(b[0])}</div><div class="t">${b[1]}</div>${b[2]}<div class="src">${b[3]}</div></div>`).join('');
+  ENDW = words($('endtag'), 'Restore where it matters most.');
+  defineTimeline();
+  HLS.forEach(h => { const el = document.createElement('div'); el.className = 'hl'; if (h.label) el.innerHTML = `<b>${h.label}</b>`; (h.page === 'detail' ? $('pgDetail') : $('pgDash')).appendChild(el); h.el = el; });
+  window.ready = true;
+}
+
+// ---------- timeline (all times from cues.json) ----------
+let TL = {}, CAM_DASH, CAM_DET, IMGS, CUR, CLICKS, HLS = [], SLD = [], PAGES;
+function defineTimeline() {
+  const s = id => SEC[id];
+  TL = {
+    today: W('problem', 'Today,'), deg: W('problem', 'More than'), water: W('problem', 'And the highlands'),
+    mk1: W('market', 'Land degradation'), mkNum: W('market', 'four'), mk2: W('market', 'The country'), mk2n: W('market', 'fifteen'),
+    scarce: W('market', 'But restoration'), scatter: W('market', 'scattered'),
+    drop: s('solution').start, helps: W('solution', 'It helps'), ngo: W('solution', 'N'), gov: W('solution', 'governments'), inv: W('solution', 'investors'), see: W('solution', 'see where'),
+    how: s('how').start, every: W('how', 'Every candidate'), repro: W('how', 'The score is'), guessed: W('how', 'not guessed.'),
+    atlas: s('atlas').start, cells: W('atlas', 'Thirty-two'), eleven: W('atlas', 'eleven'), ranked: W('atlas', 'each ranked'),
+    wt: s('weights').start, shift: W('weights', 'Shift'), lv: W('weights', 'livelihoods'), recalc: W('weights', 'the whole ranking'),
+    det: s('detail').start, gimbo: W('detail', 'like Gimbo'), score: W('detail', 'a priority score'), brief: W('detail', 'an investment brief'), factors: W('detail', 'and the factors'),
+    ev: s('evidence').start, cards: W('evidence', 'evidence cards,'), check: W('evidence', 'check on'),
+    chat: s('chat').start, answers: W('chat', 'Answers'), ai: W('chat', 'A I explains'),
+    lang: s('languages').start, amh: W('languages', 'Amharic,'), oro: W('languages', 'Afaan'), tig: W('languages', 'Tigrinya,'), som: W('languages', 'Somali'), sid: W('languages', 'Sidama,'), eng: W('languages', 'English.'),
+    ben: s('benefits').start, eco: W('benefits', 'ecological:'), soc: W('benefits', "It's social:"), fin: W('benefits', "And it's financial:"), each: W('benefits', 'Chaka helps'), counts: W('benefits', 'where it counts.'),
+    close: s('close').start, T: C.T
+  };
+  for (const w of Object.keys(DSHL)) TL['ds_' + w] = W('how', w);
+  WROWS.forEach(r => TL['w_' + r[2]] = W('how', r[2]));
+  const t = TL;
+  t.bIn = t.atlas - .55;                // browser enters
+  t.bOut = t.ben - .2;                  // browser exits
+  t.setClick = t.wt + .95; t.recalcClick = t.recalc + .05;
+  t.cardClick = t.gimbo + .55; t.toDetail = t.cardClick + .18;   // page slide dash -> detail
+  t.toDash = t.chat - .55;              // detail -> dash
+  t.chatClick = t.chat + .45; t.typeA = t.chatClick + .45; t.typeB = t.answers - .75; t.sendClick = t.answers - .5;
+  t.flagClick = t.lang + .35; t.amhClick = t.amh + .2;
+  // page images (dash page): [time, shot]
+  IMGS = [[0, 's_dash'], [t.setClick + .08, 's_weights'], [t.recalcClick + .12, 's_dash_reranked'],
+    [t.toDash - .01, 's_dash_gimbo'], [t.chatClick + .1, 's_chat_open_gimbo'], [t.typeB + .05, 's_chat_typed_gimbo'], [t.sendClick + .45, 's_chat_answer_gimbo'],
+    [t.lang - .3, 's_dash_reranked'], [t.flagClick + .1, 's_lang_menu'], [t.eng - .2, 's_dash_amharic']];
+  // cameras: [t, zoom, fx, fy] in page px
+  CAM_DASH = [[t.bIn, 1, 960, 540], [t.cells - .2, 1, 960, 540], [t.cells + .5, 1.55, 1500, 260], [t.ranked - .3, 1.55, 1500, 260], [t.ranked + .5, 1.7, 1580, 520],
+    [t.setClick - .2, 1.7, 1580, 520], [t.setClick + .5, 1.85, 1585, 640], [t.recalcClick, 1.85, 1585, 640], [t.recalcClick + .6, 1.6, 1560, 540],
+    [t.det - .6, 1.6, 1560, 540], [t.det + .2, 1.45, 1520, 560],
+    [t.toDash, 1, 960, 540], [t.chatClick - .1, 1, 960, 540], [t.chatClick + .6, 1.75, 1690, 560], [t.typeB, 1.75, 1690, 560], [t.answers, 1.8, 1690, 470], [t.ai - .4, 1.8, 1690, 470], [t.ai + .3, 1.05, 960, 540],
+    [t.lang - .3, 1.05, 960, 540], [t.flagClick - .2, 1.6, 1500, 250], [t.amh, 1.6, 1500, 250], [t.amh + .6, 1.75, 1660, 280], [t.eng - .5, 1.75, 1660, 280], [t.eng + .3, 1.08, 960, 540]];
+  CAM_DET = [[t.toDetail, 1, 960, 540], [t.score - .25, 1, 960, 540], [t.score + .45, 1.75, 520, 560], [t.brief - .25, 1.75, 520, 560], [t.brief + .45, 1.55, 860, 600],
+    [t.factors - .3, 1.55, 860, 600], [t.factors + .6, 1.35, 760, 1340], [t.ev - .1, 1.35, 760, 1340], [t.ev + .8, 1.32, 760, 1800], [t.check, 1.32, 760, 2060], [t.toDash, 1.32, 760, 2100]];
+  // cursor keys: [t0, t1, page, x, y]  (moves from previous point between t0 and t1)
+  CUR = [[t.ranked, t.ranked, 'dash', 1250, 900], [t.ranked + .2, t.ranked + 1.1, 'dash', 1640, 420], [t.wt - .1, t.setClick - .05, 'dash', 1818, 226],
+    [t.shift, t.shift + .45, 'dash', 1586, 463], [t.shift + .6, t.shift + 1.3, 'dash', 1405, 463],
+    [t.lv - .15, t.lv + .3, 'dash', 1468, 868], [t.lv + .45, t.lv + 1.35, 'dash', 1824, 868],
+    [t.recalc - .5, t.recalcClick - .02, 'dash', 1818, 226], [t.gimbo - .5, t.cardClick - .03, 'dash', 1810, 618],
+    [t.toDetail + .3, t.toDetail + .3, 'detail', 1200, 700], [t.score, t.score + .6, 'detail', 640, 470], [t.brief, t.brief + .6, 'detail', 1010, 520], [t.factors, t.factors + .7, 'detail', 1080, 1290],
+    [t.ev + .3, t.ev + 1.0, 'detail', 620, 1845], [t.check - .4, t.check + .4, 'detail', 610, 2060],
+    [t.toDash + .2, t.toDash + .2, 'dash', 1500, 800], [t.chat, t.chatClick - .03, 'dash', 1868, 1028], [t.typeA - .2, t.typeA + .3, 'dash', 1700, 662],
+    [t.typeB - .2, t.sendClick - .03, 'dash', 1690, 737], [t.answers + .3, t.answers + 1.2, 'dash', 1880, 600],
+    [t.lang - .2, t.flagClick - .03, 'dash', 1839, 45], [t.amh - .4, t.amhClick - .03, 'dash', 1760, 118]];
+  CLICKS = [t.setClick, t.recalcClick, t.cardClick, t.chatClick, t.sendClick, t.flagClick, t.amhClick];
+  t.drag1 = [t.shift + .6, t.shift + 1.3]; t.drag2 = [t.lv + .45, t.lv + 1.35];
+  // cursor visibility windows
+  t.curVis = [[t.ranked + .1, t.toDetail - .05], [t.toDetail + .35, t.toDash], [t.toDash + .25, t.ai - .2], [t.lang - .25, t.eng - .1]];
+  // highlight rings: page coords
+  HLS.push(
+    { page: 'dash', t0: t.cells + .45, t1: t.ranked - .05, x: 1398, y: 86, w: 444, h: 80, label: '32 screening cells → 11 areas' },
+    { page: 'dash', t0: t.recalcClick + 1.6, t1: t.det - .2, x: 1386, y: 268, w: 459, h: 76, label: 'New #1 when livelihoods lead' },
+    { page: 'detail', t0: t.score + .35, t1: t.brief - .1, x: 400, y: 248, w: 192, h: 640 },
+    { page: 'detail', t0: t.factors + .55, t1: t.ev + .3, x: 400, y: 1258, w: 690, h: 120 },
+    { page: 'detail', t0: t.cards - .1, t1: t.check, x: 410, y: 1830, w: 200, h: 34, label: 'Source · page 32 · confidence: high' },
+    { page: 'detail', t0: t.check - .1, t1: t.toDash, x: 410, y: 2046, w: 192, h: 34, label: 'Source · page 4' },
+    { page: 'dash', t0: t.answers + .2, t1: t.ai - .3, x: 1490, y: 412, w: 410, h: 268, label: 'Grounded in SWE-007 data + evidence' },
+    { page: 'dash', t0: t.amh - .1, t1: t.eng - .25, x: 1675, y: 78, w: 222, h: 330 }
+  );
+}
+
+// ---------- per-frame helpers ----------
+function camAt(keys, t) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i], b = keys[i + 1];
+    if (t <= b[0]) { const p = io((t - a[0]) / Math.max(1e-6, b[0] - a[0])); return [Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), p)), lerp(a[2], b[2], p), lerp(a[3], b[3], p)]; }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+const BS = 1600 / 1920, VW = 1600, VH = 900;
+function pageXform(keys, t, H) {
+  let [z, fx, fy] = camAt(keys, t); const s = BS * z;
+  const hw = VW / 2 / s, hh = VH / 2 / s;
+  fx = clamp(fx, hw, 1920 - hw); fy = H * s <= VH ? H / 2 : clamp(fy, hh, H - hh);
+  return { s, tx: VW / 2 - fx * s, ty: VH / 2 - fy * s };
+}
+function cursorAt(t) {
+  let page = CUR[0][2], x = CUR[0][3], y = CUR[0][4];
+  for (let i = 0; i < CUR.length; i++) {
+    const [t0, t1, pg, nx, ny] = CUR[i];
+    if (t < t0) break;
+    if (pg !== page) { page = pg; x = nx; y = ny; continue; }
+    const p = t1 > t0 ? io((t - t0) / (t1 - t0)) : 1;
+    x = lerp(x, nx, p); y = lerp(y, ny, p);
+  }
+  return { page, x, y };
+}
+
+// ---------- seek ----------
+window.seek = async (t) => {
+  const T = TL;
+  // background grid drift (never frozen)
+  $('grid').style.transform = `translate(${(t * 3.2) % 44}px, ${(t * 1.6) % 44}px)`;
+
+  // ===== A: Ethiopia + problem stats =====
+  const geoOut = 1 - io(pr(t, T.drop - .25, .45));
+  $('geo').style.opacity = geoOut; $('geo').style.visibility = geoOut > 0 ? 'inherit' : 'hidden';
+  if (geoOut > 0) {
+    // map position: right side, then recedes behind the market numbers
+    const mv = io(pr(t, T.mk1 - .3, 1.0));
+    const sc = lerp(1, .82, mv), mx = lerp(1010, 1090, mv), my = lerp(160, 190, mv) - 6 * Math.sin(t * .35);
+    css($('mapwrap'), { transform: `translate(${mx}px,${my}px) scale(${sc})`, opacity: lerp(1, .32, io(pr(t, T.scarce - .2, .8))) });
+    $('illus').style.opacity = .8 * o5(pr(t, 2.2, .6)) * lerp(1, .5, io(pr(t, T.scarce - .2, .8)));
+    const draw = io(pr(t, .15, 1.9));
+    css($('ethline'), { strokeDasharray: '1', strokeDashoffset: 1 - draw }); $('ethline').setAttribute('pathLength', '1');
+    $('ethfill').setAttribute('opacity', .16 * out(pr(t, T.deg + .2, 1.2)));
+    // rivers
+    [...$('rivers').children].forEach((p, i) => { const d = io(pr(t, T.water + .15 + i * .14, 1.6)); p.setAttribute('stroke-dasharray', `${d} 1`); p.setAttribute('opacity', d > 0 ? .9 : 0); });
+    // dots
+    const g = $('dots').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 800, 620); g.setTransform(.8, 0, 0, .8, 0, 0);
+    for (const d of dotsData) {
+      const forest = d.r1 < .40, keeps = d.r1 < .19;
+      let a = 0, r = 0, col = '#c9d3c6';
+      const land = o5(pr(t, 1.6 + d.d * 1.2, .6));
+      if (forest) {
+        const grow = sp(t, 2.1 + d.d * 1.3 + d.r3 * .35, SNAP);
+        r = (3.3 + d.r2 * 1.6) * grow; a = clamp(grow); col = '#3f8f63';
+        if (!keeps) { const w = io(pr(t, T.today + .25 + d.r3 * .9, .55)); col = hexMix('#3f8f63', '#c58a2b', clamp(w * 1.6)); r *= 1 - io(pr(t, T.today + .55 + d.r3 * .9, .5)); }
+      } else {
+        r = 1.6 * land; a = .9 * land;
+        const dg = d.r4 < .85 ? io(pr(t, T.deg + .2 + d.r3 * 1.1, .6)) : 0;
+        col = hexMix('#c9d3c6', '#d8a75a', dg); r += dg * .7;
+      }
+      if (r <= .05) continue;
+      g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(d.x, d.y, r, 0, 6.2832); g.fill();
+    }
+    g.globalAlpha = 1;
+    // stats (problem): one block at a time, previous dims
+    const statIn = (el, t0, t1) => {
+      const k = sp(t, t0, HEAVY), o = 1 - io(pr(t, t1, .45));
+      const num = el.querySelector('.mask > span'); num.style.transform = `translateY(${(1 - k) * 105}%) rotate(${(1 - k) * 3}deg)`;
+      [...el.querySelectorAll('.lbl,.src')].forEach((n, i) => { const q = o5(pr(t, t0 + .18 + i * .1, .5)); n.style.opacity = q * (i ? .72 : 1); n.style.transform = `translateY(${(1 - q) * 14}px)`; });
+      el.style.opacity = o; el.style.visibility = (t >= t0 && o > 0) ? 'inherit' : 'hidden';
+    };
+    const pOut = T.mk1 - .45;
+    statIn($('st1'), 2.25, pOut); statIn($('st2'), T.deg, pOut + .08); statIn($('st3'), T.water + .1, pOut + .16);
+    // dim earlier stats when a newer one is up
+    $('st1').style.filter = '';
+    const dim1 = lerp(1, .38, io(pr(t, T.deg, .5))), dim2 = lerp(1, .38, io(pr(t, T.water + .1, .5)));
+    $('st1').style.opacity = parseFloat($('st1').style.opacity) * dim1; $('st2').style.opacity = parseFloat($('st2').style.opacity) * dim2;
+    // 40% -> <20% roll
+    const roll = io(pr(t, T.today + .15, .5));
+    $('st1a').textContent = roll < .5 ? '40%' : '<20%';
+    $('st1a').style.transform += ` translateY(${roll < .5 ? -roll * 2 * 105 : (1 - roll) * 2 * 105}%)`;
+    $('st1l').textContent = roll < .5 ? "Ethiopia's forest cover, historically" : "Ethiopia's forest cover today";
+    // market numbers
+    const mkOut = T.scarce - .1;
+    statIn($('mk1'), T.mk1 + .1, mkOut); statIn($('mk2'), T.mk2 + .05, mkOut + .1);
+    const c1 = io(pr(t, T.mk1 + .1, T.mkNum + .9 - T.mk1)); $('mk1n').textContent = '$' + (0.1 + 4.2 * c1).toFixed(1) + 'B';
+    const c2 = io(pr(t, T.mk2 + .05, T.mk2n + .6 - T.mk2)); $('mk2n').textContent = Math.max(1, Math.round(15 * c2)) + 'M';
+  }
+
+  // ===== B/C: scattered evidence chips -> converge on drop =====
+  const chipsOn = t > T.scatter - .3 && t < T.drop + .6;
+  $('chips').style.visibility = chipsOn ? 'inherit' : 'hidden';
+  if (chipsOn) {
+    [...$('chips').children].forEach((el, i) => {
+      const c = CHIPS[i], R = mulberry32(100 + i), rot = (R() - .5) * 10, w = el.offsetWidth, h = el.offsetHeight;
+      const k = sp(t, T.scatter - .25 + i * .06, SOFT);
+      const driftX = Math.sin(t * .6 + i) * 8, driftY = Math.cos(t * .5 + i * 1.3) * 6;
+      let x = lerp(960, c[1], k) + driftX, y = lerp(470, c[2], k) + driftY, s = lerp(.6, 1, k), o = clamp(k * 1.4);
+      const cv = inE(pr(t, T.drop - .38 + (i % 5) * .025, .4));   // converge into the logo centre
+      x = lerp(x, 960, cv); y = lerp(y, 420, cv); s *= lerp(1, .15, cv); o *= 1 - pr(cv, .7, .3);
+      css(el, { transform: `translate(${x - w / 2}px,${y - h / 2}px) rotate(${rot * (1 - cv)}deg) scale(${s})`, opacity: o });
+    });
+  }
+
+  // ===== C: logo =====
+  const logoOn = t > T.drop - .1 && t < T.how + .3;
+  $('logo').style.visibility = logoOn ? 'inherit' : 'hidden';
+  if (logoOn) {
+    const k = sp(t, T.drop, HEAVY), rev = o5(pr(t, T.drop + .35, .7));
+    const exit = io(pr(t, T.how - .55, .75));
+    css($('lockclip'), { width: `${lerp(250, 784, rev)}px`, left: `${lerp(568 + 267, 568, rev)}px`, transform: `translateY(${lerp(0, -170, exit)}px) scale(${lerp(.55, 1, k) * lerp(1, .55, exit)})`, opacity: clamp(k * 1.5) * (1 - exit) });
+    $('lockimg').style.left = `${lerp(-0, 0, rev)}px`;
+    TAGW.forEach((s, i) => { const q = sp(t, T.drop + .9 + i * .055, SOFT); s.style.transform = `translateY(${(1 - q) * 105}%) rotate(${(1 - q) * 2}deg)`; });
+    $('tagline').style.opacity = 1 - io(pr(t, T.how - .7, .5));
+    [...$('aud').children].forEach((el, i) => { const q = sp(t, [T.ngo, T.gov, T.inv][i] - .05, SNAP); css(el, { transform: `translateY(${(1 - q) * 30}px) scale(${lerp(.9, 1, q)})`, opacity: clamp(q * 1.3) * (1 - io(pr(t, T.how - .8 + i * .06, .45))) }); });
+  }
+
+  // ===== D: how =====
+  const howOn = t > T.how - .45 && t < T.bIn + .7;
+  $('how').style.visibility = howOn ? 'inherit' : 'hidden';
+  if (howOn) {
+    const ex = io(pr(t, T.bIn - .1, .6));
+    $('how').style.opacity = 1 - ex; $('how').style.transform = `translateY(${-40 * ex}px)`;
+    const e = o5(pr(t, T.how - .3, .5)); css($('howeb'), { opacity: e, transform: `translateY(${(1 - e) * 10}px)` });
+    const n = Math.round(15 * o5(pr(t, T.how + .1, 1.4))); $('dscount').textContent = `${n} registered public datasets`; $('dscount').style.opacity = o5(pr(t, T.how + .05, .4));
+    const lit = new Set(); for (const w in DSHL) if (t >= TL['ds_' + w] - .05) DSHL[w].forEach(i => lit.add(i));
+    [...$('dsgrid').children].forEach((el, i) => {
+      const q = sp(t, T.how + .2 + i * .045, SNAP);
+      const L = lit.has(i);
+      css(el, { opacity: clamp(q * 1.3), transform: `translateY(${(1 - q) * 18}px)`, borderColor: L ? 'rgba(31,111,104,.55)' : 'rgba(41,66,54,.13)', background: L ? 'rgba(232,242,237,.95)' : 'rgba(255,255,255,.84)' });
+      el.querySelector('i').style.background = L ? '#1f6f68' : 'rgba(31,111,104,.45)';
+    });
+    [...$('links').children].forEach((p, i) => { const d = io(pr(t, T.how + 2.6 + i * .1, .9)); p.style.strokeDasharray = `${d} 1`; });
+    const cq = sp(t, T.how + 2.2, SOFT); css($('scard'), { opacity: clamp(cq * 1.4), transform: `translateX(${(1 - cq) * 40}px)` });
+    [...$('wrows').children].forEach((el, i) => {
+      const tw = TL['w_' + WROWS[i][2]], q = o5(pr(t, tw - .05, .7));
+      el.querySelector('.fl').style.width = `${q * WROWS[i][1] / 42.5 * 100}%`;
+      el.style.opacity = lerp(.35, 1, o5(pr(t, tw - .1, .3)));
+    });
+    const sc = Math.round(62 * o5(pr(t, T.repro - .2, 1.1)));
+    css($('stile'), { background: prioColor(Math.max(sc, 1)), color: '#18231d', opacity: o5(pr(t, T.repro - .3, .3)) }); $('stile').textContent = sc;
+    const rq = sp(t, T.guessed - .2, SNAP); css($('repro'), { opacity: clamp(rq * 1.3), transform: `translateY(${(1 - rq) * 12}px)` });
+  }
+
+  // ===== E-J: browser =====
+  const bOn = t > T.bIn - .05 && t < T.bOut + .7;
+  $('browser').style.visibility = bOn ? 'inherit' : 'hidden';
+  if (bOn) {
+    const ein = sp(t, T.bIn, SOFT), eout = io(pr(t, T.bOut, .6));
+    css($('browser'), { transform: `translateY(${(1 - ein) * 160 + eout * 60}px) scale(${lerp(.94, 1, ein) * lerp(1, .94, eout)})`, opacity: clamp(ein * 1.6) * (1 - eout) });
+    // pages: slide dash <-> detail
+    const toD = out(pr(t, T.toDetail, .6)), toB = out(pr(t, T.toDash, .6));
+    const dx = pageXform(CAM_DASH, t, 1080), dd = pageXform(CAM_DET, t, 2545);
+    const outL = X => -(X.tx + 1920 * X.s) - 40, inR = X => VW - X.tx + 40;   // fully off-screen, whatever the zoom
+    const detX = t < T.toDash ? (1 - toD) * inR(dd) : toB * outL(dd), dashX = t < T.toDash ? toD * outL(dx) : (1 - toB) * inR(dx);
+    css($('pgDash'), { transform: `translate(${dx.tx + dashX}px,${dx.ty}px) scale(${dx.s})`, visibility: (dashX > outL(dx) + 1 && dashX < inR(dx) - 1) ? 'inherit' : 'hidden' });
+    css($('pgDetail'), { transform: `translate(${dd.tx + detX}px,${dd.ty}px) scale(${dd.s})`, visibility: (detX > outL(dd) + 1 && detX < inR(dd) - 1 && t > T.toDetail - .1) ? 'inherit' : 'hidden' });
+    $('urltext').textContent = (t > T.toDetail + .2 && t < T.toDash + .2) ? 'chaka · recommendations / SWE-007' : 'chaka · restoration atlas';
+    // dash image crossfades
+    let ci = 0; for (let i = 0; i < IMGS.length; i++) if (t >= IMGS[i][0]) ci = i;
+    const fade = o5(pr(t, IMGS[ci][0], .22)), prev = ci > 0 ? IMGS[ci - 1][1] : null;
+    for (const n of SHOTS) { const im = IMG[n]; im.style.opacity = 0; im.style.zIndex = 0; }
+    if (prev && fade < 1) { IMG[prev].style.opacity = 1; IMG[prev].style.zIndex = 1; }
+    IMG[IMGS[ci][1]].style.opacity = prev ? fade : 1; IMG[IMGS[ci][1]].style.zIndex = 2;
+    // slider overlays (visible while the settings panel is up)
+    SLD.forEach((s, i) => {
+      const on = t > T.setClick + .08 && t < T.recalcClick + .12;
+      s.el.style.visibility = on ? 'inherit' : 'hidden';
+      if (!on) return;
+      const [a, b] = i ? T.drag2 : T.drag1, p = io(pr(t, a, b - a)), v = lerp(s.v0, s.v1, p);
+      s.th.style.left = `${1404 + (421 - 22) * v / 100}px`; s.th.style.top = `${s.y - 11}px`;
+      const txt = (Math.round(v * 2) / 2).toString(); s.pill.textContent = txt; const w = 22 + txt.length * 8.6; s.pill.style.width = `${w}px`; s.pill.style.left = `${1826 - w}px`;
+      s.el.style.opacity = 1 - pr(t, T.recalcClick - .3, .3) * 0;  // hold
+    });
+    // ranking overlay: old order -> new order
+    const rkOn = t > T.recalcClick + .12 && t < T.recalcClick + 2.3;
+    $('rankov').style.visibility = rkOn ? 'inherit' : 'hidden';
+    if (rkOn) {
+      $('rankov').style.opacity = 1 - o5(pr(t, T.recalcClick + 1.95, .3));
+      const t0 = T.recalcClick + .45;
+      RROWS.forEach((r, j) => {
+        const st = t0 + (r.n >= 0 ? r.n : 7) * .045;
+        const q = sp(t, st, [190, 24]);
+        const yo = r.o >= 0 ? r.o : 7.6, yn = r.n >= 0 ? r.n : 7.6;
+        const y = 10 + lerp(yo, yn, q) * 78.2;
+        const op = (r.o >= 0 ? 1 : clamp(q * 1.5)) * (r.n >= 0 ? 1 : 1 - clamp(q * 1.5));
+        const sc = r.os != null && r.ns != null ? Math.round(lerp(r.os, r.ns, o5(pr(t, st, .9)))) : (r.ns != null ? r.ns : r.os);
+        css(r.el, { top: `${y}px`, opacity: op, zIndex: r.n >= 0 ? 10 - r.n : 1 });
+        r.sc.textContent = sc; r.sc.style.background = prioColor(sc); r.sc.style.color = '#18231d';
+        const rank = Math.round(lerp(yo, yn, q)) + 1; r.n2.textContent = `#${rank} · ${r.sub}`;
+      });
+    }
+    // typing overlay in the chat textarea
+    const tyOn = t > T.chatClick + .1 && t < T.typeB + .06;
+    $('typeov').style.visibility = tyOn ? 'inherit' : 'hidden';
+    if (tyOn) {
+      const Q = 'Why does Gimbo rank so high, and what should we check before funding?';
+      const n = Math.floor(Q.length * pr(t, T.typeA, T.typeB - T.typeA - .15));
+      $('typeov').textContent = n > 0 ? Q.slice(0, n) + ((Math.floor(t * 2.4) % 2 || n < Q.length) ? '▏' : '') : '';
+      $('typeov').style.color = n > 0 ? '#1c3128' : '#8a978f'; if (n === 0) $('typeov').textContent = 'Ask about SWE-007';
+    }
+    // highlights
+    HLS.forEach(h => {
+      const k = sp(t, h.t0, SNAP), o = clamp(k * 1.4) * (1 - io(pr(t, h.t1 - .25, .25)));
+      const pz = h.page === 'detail' ? dd.s : dx.s, bw = 3 / (pz / BS) * 1.2;
+      css(h.el, { left: `${h.x}px`, top: `${h.y}px`, width: `${h.w}px`, height: `${h.h}px`, opacity: t > h.t0 && t < h.t1 ? o : 0, borderWidth: `${bw}px`,
+        transform: `scale(${lerp(1.06, 1, k)})`, boxShadow: `0 0 0 ${6 / (pz / BS)}px rgba(197,138,43,.16)` });
+      const lb = h.el.querySelector('b'); if (lb) { const inv = 1 / (pz / BS); css(lb, { transform: `scale(${inv})`, transformOrigin: '0 100%', top: `${-58 * inv}px`, opacity: o5(pr(t, h.t0 + .15, .3)) }); }
+    });
+    // cursor
+    const cv = TL.curVis.some(([a, b]) => t > a && t < b);
+    const cu = cursorAt(t), X = cu.page === 'detail' ? dd : dx, offX = cu.page === 'detail' ? detX : dashX;
+    const sx = cu.x * X.s + X.tx + offX, sy = cu.y * X.s + X.ty;
+    let press = 0, rip = null; for (const c of CLICKS) { const d = t - c; if (d > -.08 && d < .12) press = Math.max(press, 1 - Math.abs(d - .02) / .1); if (d >= 0 && d < .5) rip = d / .5; }
+    const visA = TL.curVis.reduce((m, [a, b]) => Math.max(m, Math.min(o5(pr(t, a, .2)), 1 - pr(t, b - .15, .15))), 0);
+    css($('cursor'), { transform: `translate(${sx - 3}px,${sy - 3}px) scale(${1 - .14 * clamp(press)})`, opacity: cv ? visA : 0 });
+    css($('ripple'), { left: `${sx}px`, top: `${sy}px`, opacity: rip != null ? (1 - rip) * .8 : 0, transform: `scale(${rip != null ? lerp(.3, 1.3, o5(rip)) : 0})` });
+  }
+
+  // AI statement card over the browser
+  const aiO = win(t, T.ai - .1, T.lang - .35, .3, .3), aiK = sp(t, T.ai - .1, SOFT);
+  css($('aiState'), { opacity: aiO, visibility: aiO > 0 ? 'inherit' : 'hidden', transform: `translateY(${(1 - aiK) * 30}px) scale(${lerp(.97, 1, aiK)})` });
+
+  // ===== K: benefits =====
+  const benOn = t > T.ben - .3 && t < T.close + .2;
+  $('bens').style.visibility = benOn ? 'inherit' : 'hidden';
+  if (benOn) {
+    const outB = io(pr(t, T.each - .2, .6));
+    [...$('bens').children].forEach((el, i) => {
+      const e = sp(t, T.ben - .15 + i * .08, SOFT), t0 = [T.eco - .15, T.soc - .1, T.fin - .1][i], q = sp(t, t0, SOFT);
+      css(el, { opacity: clamp(e * 1.4) * lerp(.38, 1, clamp(q)) * (1 - outB), transform: `translateY(${(1 - e) * 50 - q * 14 + outB * -30 - Math.sin(t * .5 + i) * 3}px) scale(${lerp(.96, 1, e)})`,
+        boxShadow: `0 ${18 + 16 * q}px ${50 + 30 * q}px rgba(28,49,40,${.08 + .08 * q})`, borderColor: q > .5 ? 'rgba(31,111,104,.3)' : 'rgba(41,66,54,.13)' });
+    });
+  }
+  // map + pin "where it counts" (reuses the geo layer svg via a clone-free approach: draw into mapwrap)
+  const pinOn = t > T.each - .3 && t < T.close + .5;
+  if (pinOn) {
+    const k = io(pr(t, T.each - .2, .7)), ex = io(pr(t, T.close - .2, .5));
+    $('geo').style.visibility = 'inherit'; $('geo').style.opacity = (1 - ex);
+    ['st1', 'st2', 'st3', 'mk1', 'mk2'].forEach(id => $(id).style.visibility = 'hidden');
+    css($('mapwrap'), { transform: `translate(${560}px,${170 - Math.sin(t * .4) * 4}px) scale(1)`, opacity: k });
+    $('ethline').style.strokeDashoffset = 0; $('ethfill').setAttribute('opacity', .07);
+    [...$('rivers').children].forEach(p => p.setAttribute('opacity', 0));
+    const g = $('dots').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 800, 620);
+    const pk = sp(t, T.counts - .45, SNAP), pulse = ((t - T.counts) % 1.2 + 1.2) % 1.2 / 1.2;
+    $('pin').setAttribute('opacity', clamp(pk * 1.5));
+    $('pin').setAttribute('transform', `translate(218 ${508 - (1 - pk) * 40})`);
+    $('pinring').setAttribute('r', 18 + 40 * o5(pulse)); $('pinlbl').setAttribute('opacity', o5(pr(t, T.counts - .2, .4))); $('pinring').setAttribute('opacity', 1 - pulse);
+  } else $('pin').setAttribute('opacity', 0);
+
+  // ===== L: end card =====
+  const endOn = t > T.close - .3;
+  $('end').style.visibility = endOn ? 'inherit' : 'hidden';
+  if (endOn) {
+    const k = sp(t, T.close - .15, HEAVY), drift = (t - T.close) * 2.2;
+    css($('endlock'), { opacity: clamp(k * 1.4), transform: `translateY(${(1 - k) * 30 - drift * .6}px) scale(${lerp(.92, 1, k) * (1 + (t - T.close) * .004)})` });
+    ENDW.forEach((s, i) => { const q = sp(t, W('close', 'Restore') - .1 + i * .06, SOFT); s.style.transform = `translateY(${(1 - q) * 105}%) rotate(${(1 - q) * 2}deg)`; });
+    $('endtag').style.transform = `translateY(${-drift * .6}px)`;
+    $('endfoot').style.opacity = o5(pr(t, T.close + 1.2, .8)) * .95;
+  }
+
+  // ===== captions =====
+  renderCaps(t);
+  $('hud').textContent = `t=${t.toFixed(2)}s / ${C.T}s   [space] play  [←/→] frame  [R] replay`;
+};
+
+let capIdx = -1, capSpans = [];
+function renderCaps(t) {
+  let idx = -1;
+  for (let i = 0; i < C.captions.length; i++) { const c = C.captions[i]; if (c.sec !== 'close' && t >= c.show && t < c.hide) { idx = i; break; } }
+  const box = $('capbox');
+  if (idx < 0) { box.style.opacity = 0; return; }
+  const c = C.captions[idx];
+  if (idx !== capIdx) { capIdx = idx; box.innerHTML = c.words.map(w => `<span>${w.w}</span>`).join(''); capSpans = [...box.children]; }
+  const a = Math.min(o5(pr(t, c.show, .12)), 1 - pr(t, c.hide - .08, .08));
+  css(box, { opacity: a, transform: `translateY(${(1 - o5(pr(t, c.show, .16))) * 8}px)` });
+  c.words.forEach((w, i) => { capSpans[i].style.opacity = t >= w.s - .02 ? 1 : .5; });
+}
+
+// ---------- preview controls (the only clock; the render never uses it) ----------
+let playing = false, t0w = 0, tNow = 0;
+function frame() { if (!playing) return; tNow = (performance.now() - t0w) / 1000; if (tNow >= C.T) { tNow = C.T; playing = false; } window.seek(tNow); requestAnimationFrame(frame); }
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { playing = !playing; if (playing) { t0w = performance.now() - tNow * 1000; requestAnimationFrame(frame); } e.preventDefault(); }
+  if (e.code === 'ArrowRight') { playing = false; tNow = Math.min(C.T, tNow + (e.shiftKey ? 1 : 1 / 30)); window.seek(tNow); }
+  if (e.code === 'ArrowLeft') { playing = false; tNow = Math.max(0, tNow - (e.shiftKey ? 1 : 1 / 30)); window.seek(tNow); }
+  if (e.code === 'KeyR') { tNow = 0; playing = true; t0w = performance.now(); requestAnimationFrame(frame); }
+});
+load().then(() => { const q = new URLSearchParams(location.search).get('t'); window.seek(q ? +q : 0); });
+</script>
+</body>
+</html>

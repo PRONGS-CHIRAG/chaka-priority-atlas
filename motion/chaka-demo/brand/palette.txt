@@ -1,0 +1,11 @@
+# Chaka palette — all from app/globals.css (:root and @theme)
+paper      #fffdf8   --chaka-paper
+soft       #f3f6ee   --chaka-soft
+ink        #1c3128   --chaka-ink
+muted      #53645b   --chaka-muted
+accent     #1f6f68   --chaka-accent   (the ONE accent)
+gold       #c58a2b   --chaka-gold     (selection / highlight only)
+line       rgb(41 66 54 / .13)  --chaka-line
+score-hi   #9bb36f-ish  (ranking score tiles, sampled from screenshots)
+font       Geist (app/layout.tsx, next/font/google)
+logo       public/brand/chaka-tree.png (mark), logo/namecheap-logo2.png (lockup)

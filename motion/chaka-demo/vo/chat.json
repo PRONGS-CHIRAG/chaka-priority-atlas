@@ -1,0 +1,106 @@
+{
+ "sr": 48000,
+ "dur": 10.8,
+ "words": [
+  {
+   "text": "Ask the Chaka assistant why an area ranks where it",
+   "start": 0.0,
+   "end": 2.8
+  },
+  {
+   "text": "does.",
+   "start": 2.8,
+   "end": 3.68
+  },
+  {
+   "text": "Answers",
+   "start": 3.68,
+   "end": 4.16
+  },
+  {
+   "text": "stay",
+   "start": 4.16,
+   "end": 4.4
+  },
+  {
+   "text": "grounded",
+   "start": 4.4,
+   "end": 4.8
+  },
+  {
+   "text": "in",
+   "start": 4.8,
+   "end": 5.04
+  },
+  {
+   "text": "that",
+   "start": 5.04,
+   "end": 5.2
+  },
+  {
+   "text": "site's",
+   "start": 5.2,
+   "end": 5.6
+  },
+  {
+   "text": "data",
+   "start": 5.6,
+   "end": 5.84
+  },
+  {
+   "text": "and",
+   "start": 5.84,
+   "end": 6.16
+  },
+  {
+   "text": "evidence.",
+   "start": 6.16,
+   "end": 7.2
+  },
+  {
+   "text": "A",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "text": "I",
+   "start": 7.36,
+   "end": 7.6
+  },
+  {
+   "text": "explains",
+   "start": 7.6,
+   "end": 8.08
+  },
+  {
+   "text": "the",
+   "start": 8.08,
+   "end": 8.32
+  },
+  {
+   "text": "score.",
+   "start": 8.32,
+   "end": 9.12
+  },
+  {
+   "text": "It",
+   "start": 9.12,
+   "end": 9.28
+  },
+  {
+   "text": "never",
+   "start": 9.28,
+   "end": 9.52
+  },
+  {
+   "text": "changes",
+   "start": 9.52,
+   "end": 9.92
+  },
+  {
+   "text": "it.",
+   "start": 9.92,
+   "end": 10.4
+  }
+ ]
+}

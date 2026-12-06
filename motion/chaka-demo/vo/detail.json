@@ -1,0 +1,76 @@
+{
+ "sr": 48000,
+ "dur": 7.76,
+ "words": [
+  {
+   "text": "Open an area, like Gimbo in Kefa. You",
+   "start": 0.0,
+   "end": 3.04
+  },
+  {
+   "text": "get",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "text": "a",
+   "start": 3.2,
+   "end": 3.44
+  },
+  {
+   "text": "priority",
+   "start": 3.44,
+   "end": 3.84
+  },
+  {
+   "text": "score,",
+   "start": 3.84,
+   "end": 4.48
+  },
+  {
+   "text": "an",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "text": "investment",
+   "start": 4.72,
+   "end": 5.12
+  },
+  {
+   "text": "brief,",
+   "start": 5.12,
+   "end": 5.68
+  },
+  {
+   "text": "and",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "text": "the",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "factors",
+   "start": 5.92,
+   "end": 6.32
+  },
+  {
+   "text": "that",
+   "start": 6.32,
+   "end": 6.56
+  },
+  {
+   "text": "shaped",
+   "start": 6.56,
+   "end": 6.88
+  },
+  {
+   "text": "it.",
+   "start": 6.88,
+   "end": 7.36
+  }
+ ]
+}

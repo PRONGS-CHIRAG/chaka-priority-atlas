@@ -1,0 +1,42 @@
+# secrets
+.env
+.env.deploy
+.env*.local
+
+# node / next
+node_modules/
+.next/
+out/
+dist/
+*.log
+npm-debug.log*
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+tsconfig.tsbuildinfo
+
+# local box config (init-deploy reads this; never commit)
+.config/
+deploy.env
+
+# local data diagnostics
+data/catalog/source_url_checks.local.json
+
+# downloaded source data cache
+data/raw/
+
+# motion films: renders and downloaded media (only the final film + subtitles are committed)
+!motion/chaka-demo/out/
+motion/**/out/*
+motion/**/probe/
+motion/**/sub*/
+motion/**/ref/
+motion/**/*.mp3
+motion/**/*.mp4
+motion/**/*.wav
+!motion/chaka-demo/out/chaka_demo_final.mp4
+!motion/chaka-demo/out/chaka_demo.srt
